@@ -34,3 +34,9 @@ footer a:hover { color: #F5C400; }
 @media (max-width: 600px) {
   .free-form-row .free-email-input { flex: 0 0 auto; width: 100%; }
 }
+
+/* Cards: a full border and a light tint mark the card type; no coloured bar along one edge */
+.fit-card,.calc-card,.call-card,.tool-card,.prod-card,.fs-zone{border-top-width:1px !important;border-top-style:solid !important;border-top-color:var(--border,#DDDDDD) !important}
+.fit-card{background:#F3FAF5 !important;border-color:#BFDCC8 !important}
+.fit-card.warn{background:#FCF4F2 !important;border-color:#E6BDB8 !important}
+.prod-card.feat{border-color:#1A1A1A !important}
