@@ -279,14 +279,22 @@ Three short emails on getting audit-ready follow over the next 10 days; each one
   // for leads; they're filed into Resend's General segment afterwards (see
   // README.md), because RESEND_API_KEY is Sending-access only and Resend
   // rejects Contacts API calls from it (401 restricted_api_key).
+  // The insert is skipped (changes = 0) when an identical signup was recorded in the last 10 minutes,
+  // which happens when Resend replays an idempotent send for a simultaneous duplicate request.
+  let isRepeat = false;
   try {
-    await env.DB
-      .prepare("INSERT INTO signups (email, product, marketing_opt_in) VALUES (?, ?, ?)")
+    const ins = await env.DB
+      .prepare(
+        "INSERT INTO signups (email, product, marketing_opt_in) SELECT ?1, ?2, ?3 WHERE NOT EXISTS (" +
+        "SELECT 1 FROM signups WHERE email = ?1 AND product = ?2 AND marketing_opt_in >= ?3 AND created_at > datetime('now','-10 minutes'))"
+      )
       .bind(lower, product, optIn)
       .run();
+    isRepeat = !isFaRerun && ins.meta && ins.meta.changes === 0;
   } catch (e) {
     console.error("D1 signup insert failed:", e);
   }
+  if (isRepeat) return json({ ok: true, duplicate: true }, 200);
 
   // Ticked box: queue the three-email follow-up (the checklist link went in the download email).
   if (optIn) {
