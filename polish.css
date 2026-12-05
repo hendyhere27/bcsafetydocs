@@ -40,3 +40,6 @@ footer a:hover { color: #F5C400; }
 .fit-card{background:#F3FAF5 !important;border-color:#BFDCC8 !important}
 .fit-card.warn{background:#FCF4F2 !important;border-color:#E6BDB8 !important}
 .prod-card.feat{border-color:#1A1A1A !important}
+
+/* A locked submit button (request sent / sending) looks locked */
+button:disabled{opacity:.6;cursor:default}

@@ -172,6 +172,25 @@ async function handleFreeDownload(request, env) {
     return json({ ok: false, error: "Unknown product." }, 400);
   }
 
+  const lower = email.toLowerCase();
+
+  // Duplicate guard: the same person asking for the same document again within 10 minutes
+  // (double-tap, impatient refresh) gets a success reply but no second email. The first-aid pack
+  // is exempt because re-running the calculator with new answers must send a fresh result, and a
+  // request that ticks the opt-in box is let through when the earlier one did not.
+  const isFaRerun = product === "first-aid-pack" && body.firstAid && typeof body.firstAid === "object";
+  if (!isFaRerun) {
+    try {
+      const recent = await env.DB
+        .prepare("SELECT 1 FROM signups WHERE email = ? AND product = ? AND marketing_opt_in >= ? AND created_at > datetime('now','-10 minutes') LIMIT 1")
+        .bind(lower, product, optIn)
+        .first();
+      if (recent) return json({ ok: true, duplicate: true }, 200);
+    } catch (e) {
+      console.error("Dedupe check failed (continuing):", e);
+    }
+  }
+
   if (!env.RESEND_API_KEY) {
     console.error("RESEND_API_KEY secret is not set on this worker.");
     return json({ ok: false, error: "Delivery is temporarily unavailable. Please email info@bcsafetydocs.com." }, 500);
@@ -204,11 +223,19 @@ async function handleFreeDownload(request, env) {
   const m = MATCHING[product];
   const matchUrl = m && PRODUCTS[m.to] ? `https://bcsafetydocs.com/${PRODUCTS[m.to].filename}` : "";
 
+  // Idempotency key: two requests that land at the same moment (before the D1 row exists) share a
+  // key for the same email, document, opt-in choice and first-aid answers inside a 10-minute window,
+  // so Resend sends only one. Hashed to keep it short.
+  const idemRaw = `dl|${lower}|${product}|${optIn}|${isFaRerun ? JSON.stringify(body.firstAid) : ""}|${Math.floor(Date.now() / 600000)}`;
+  const idemHash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(idemRaw))))
+    .map((b) => b.toString(16).padStart(2, "0")).join("");
+
   const emailResp = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${env.RESEND_API_KEY}`,
       "Content-Type": "application/json",
+      "Idempotency-Key": `dl-${idemHash}`,
     },
     body: JSON.stringify({
       from: "BC Safety Docs <info@bcsafetydocs.com>",
@@ -240,6 +267,8 @@ Three short emails on getting audit-ready follow over the next 10 days; each one
   });
 
   if (!emailResp.ok) {
+    // 409 = Resend already has this exact request in progress or done: treat as sent.
+    if (emailResp.status === 409) return json({ ok: true, duplicate: true }, 200);
     const errText = await emailResp.text();
     console.error("Resend send-email failed:", emailResp.status, errText);
     return json({ ok: false, error: "Could not send the email. Please try again or email info@bcsafetydocs.com." }, 502);
@@ -253,7 +282,7 @@ Three short emails on getting audit-ready follow over the next 10 days; each one
   try {
     await env.DB
       .prepare("INSERT INTO signups (email, product, marketing_opt_in) VALUES (?, ?, ?)")
-      .bind(email.toLowerCase(), product, optIn)
+      .bind(lower, product, optIn)
       .run();
   } catch (e) {
     console.error("D1 signup insert failed:", e);

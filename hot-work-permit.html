@@ -210,6 +210,9 @@ footer a:hover { color:var(--yellow); }
     var email = document.getElementById('freeEmail').value.trim();
     var btn = document.getElementById('freeSubmitBtn');
     var msg = document.getElementById('freeMsg');
+    if (btn.disabled) return;
+    var label = btn.textContent;
+    var sent = false;
     btn.disabled = true;
     btn.textContent = 'Sending...';
     msg.style.color = '#777';
@@ -223,9 +226,11 @@ footer a:hover { color:var(--yellow); }
       var data = await resp.json();
       if (data.ok) {
         msg.style.color = '#1E8449';
-        msg.textContent = 'Check your inbox — your download link is on its way.';
+        sent = true;
+        btn.textContent = 'Sent ✓';
+        msg.textContent = 'Sent to ' + email + '. Check your inbox (and junk folder) in the next minute.';
         if (window.bcsdLead) bcsdLead('hot-work-permit');
-        document.getElementById('freeEmail').value = '';
+        document.getElementById('freeForm').addEventListener('input', function () { btn.disabled = false; btn.textContent = label; msg.textContent = ''; }, { once: true });
       } else {
         msg.style.color = '#C0392B';
         msg.textContent = data.error || 'Something went wrong. Please try again.';
@@ -234,8 +239,7 @@ footer a:hover { color:var(--yellow); }
       msg.style.color = '#C0392B';
       msg.textContent = 'Network error. Please try again or email info@bcsafetydocs.com.';
     } finally {
-      btn.disabled = false;
-      btn.textContent = 'Send Me the Free Permit';
+      if (!sent) { btn.disabled = false; btn.textContent = label; }
     }
   });
 </script>
