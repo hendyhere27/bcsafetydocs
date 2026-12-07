@@ -43,3 +43,10 @@ footer a:hover { color: #F5C400; }
 
 /* A locked submit button (request sent / sending) looks locked */
 button:disabled{opacity:.6;cursor:default}
+
+/* Excavation Job Pack box under the free forms */
+.pack-box{max-width:440px;width:100%;margin-top:18px;padding:14px 16px;border:1px solid #555;border-radius:4px;text-align:left;background:rgba(255,255,255,0.03)}
+.pack-box p{margin:0;color:#CFCFCF;font-size:0.88rem;line-height:1.55;max-width:none}
+.pack-box strong{color:#fff}
+.pack-box a{color:#F5C400;font-weight:600;white-space:nowrap}
+.free-msg a{color:inherit;text-decoration:underline}
