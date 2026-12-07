@@ -34,7 +34,7 @@ const TOOL_ROWS = [
   ["check_atmospheric_limits", "Check a gas reading (O2, LEL, H2S, CO) against BC exposure limits — returns the limit, the OHSR citation, and what the regulation requires at that reading."],
   ["get_confined_space_requirements", "Entry permit, ventilation, standby person, rescue plan, and monitoring requirements per hazard level under OHSR Part 9."],
   ["get_gas_testing_protocol", "Testing sequence (O2 first), retest intervals, the 20-minute vacancy rule, and instrument requirements (s.9.34)."],
-  ["get_required_documentation", "Which safety documents WorkSafeBC requires for a job type — confined space, hot work, excavation, LOTO, daily work, incidents, emergency planning — in completion order."],
+  ["get_required_documentation", "Which safety documents WorkSafeBC requires for a job type — confined space, hot work, excavation, fall protection, silica dust, LOTO, daily work, incidents, emergency planning — in completion order."],
   ["explain_flha_requirements", "What a compliant FLHA / JSA must contain, when it's completed, who signs it, and which tasks trigger additional permits."],
 ];
 

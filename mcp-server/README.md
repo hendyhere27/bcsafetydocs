@@ -27,7 +27,7 @@ built around B.C. Reg. 296/97 (OHSR) Part 9, s.9.1, 9.25, 9.29–9.36 and s.5.48
 | `check_atmospheric_limits` | "Is 15 ppm H2S over the WorkSafeBC limit?" — input gas + reading; returns the BC limit, OHSR citation, and what the regulation requires at that reading |
 | `get_confined_space_requirements` | "What does WorkSafeBC require for a high hazard confined space entry?" — permit, ventilation, standby person, rescue plan, and monitoring requirements per hazard level |
 | `get_gas_testing_protocol` | "What order do I test gases in before entry, and when do I retest?" — testing sequence, retest intervals, instrument requirements (s.9.34) |
-| `get_required_documentation` | "What paperwork does WorkSafeBC require for hot work / excavation / confined space entry?" — required documents, in completion order, with regulation basis |
+| `get_required_documentation` | "What paperwork does WorkSafeBC require for hot work / excavation / fall protection / silica / confined space entry?" — required documents, in completion order, with regulation basis |
 | `explain_flha_requirements` | "What does a compliant FLHA need for trenching?" — required contents, timing, signatures, plus task-specific triggers |
 
 Plus one resource: `bcsafety://worksafebc/reference` (the complete reference set as one JSON document).

@@ -24,40 +24,48 @@ export const DISCLAIMER =
 
 export const PRODUCTS = {
   confinedSpace: {
-    name: "BC Confined Space Entry Permit (WorkSafeBC Part 9)",
-    url: "https://bcsafetydocs.com/",
+    name: "BC Confined Space Entry Permit (WorkSafeBC Part 9), free",
+    url: "https://bcsafetydocs.com/confined-space-permit",
   },
   jsa: {
-    name: "JSA / Field Level Hazard Assessment template",
-    url: "https://bcsafetydocs.com/jsa.html",
+    name: "JSA / Field Level Hazard Assessment template, free",
+    url: "https://bcsafetydocs.com/jsa",
   },
   flha: {
-    name: "Daily FLHA form",
-    url: "https://bcsafetydocs.com/flha.html",
+    name: "Daily FLHA form, free",
+    url: "https://bcsafetydocs.com/flha",
   },
   hotWork: {
-    name: "Hot Work Permit template",
-    url: "https://bcsafetydocs.com/hot-work-permit.html",
+    name: "Hot Work Permit template, free",
+    url: "https://bcsafetydocs.com/hot-work-permit",
   },
   loto: {
-    name: "Lockout / Tagout Procedure template",
-    url: "https://bcsafetydocs.com/loto.html",
+    name: "Lockout / Tagout Procedure template, free",
+    url: "https://bcsafetydocs.com/loto",
   },
   incident: {
-    name: "Incident Investigation Report template",
-    url: "https://bcsafetydocs.com/incident-report.html",
+    name: "Incident Investigation Report template, free",
+    url: "https://bcsafetydocs.com/incident-report",
   },
   emergency: {
-    name: "Emergency Response Plan template",
-    url: "https://bcsafetydocs.com/emergency-response.html",
+    name: "Emergency Response Plan template, free",
+    url: "https://bcsafetydocs.com/emergency-response",
   },
   swp: {
-    name: "Safe Work Procedure template",
-    url: "https://bcsafetydocs.com/safe-work-procedure.html",
+    name: "Safe Work Procedure template, free",
+    url: "https://bcsafetydocs.com/safe-work-procedure",
   },
-  bundle: {
-    name: "Starter Bundle (Confined Space Permit + JSA)",
-    url: "https://bcsafetydocs.com/bundle.html",
+  excavationPack: {
+    name: "BC Excavation Job Pack: 5 editable forms for OHSR Part 20 excavation work, $39 CAD",
+    url: "https://bcsafetydocs.com/excavation-job-pack",
+  },
+  fallPack: {
+    name: "BC Fall Protection Job Pack: 6 editable forms for OHSR Part 11 work at heights, $39 CAD",
+    url: "https://bcsafetydocs.com/fall-protection-job-pack",
+  },
+  silicaPack: {
+    name: "BC Silica Dust Job Pack: 7 editable forms for OHSR Part 6 silica work, $39 CAD",
+    url: "https://bcsafetydocs.com/silica-dust-job-pack",
   },
 };
 
@@ -374,23 +382,37 @@ export const requiredDocumentation = {
     documents: [
       {
         order: 1,
-        document: "Utility locates and drawings",
-        purpose: "Underground utilities identified before ground is broken",
-        basis: "OHSR Part 20 — Excavations (verify exact sections against current OHSR)",
+        document: "Utility locates and the utility owner's requirements",
+        purpose: "Location of all underground utility services accurately determined, and any danger controlled, before excavating or drilling with powered tools or equipment; work near a utility planned to its owner's requirements",
+        basis: "OHSR s.20.79(1), (2)",
+        product: "excavationPack",
       },
       {
         order: 2,
-        document: "Written safe work procedure / sloping-shoring plan",
-        purpose: "Cave-in protection method for the soil conditions and depth",
-        basis: "OHSR Part 20 — Excavations (verify exact sections against current OHSR)",
-        product: "swp",
+        document: "Written instructions of a qualified registered professional (where required)",
+        purpose: "Required for an excavation deeper than 6 m, next to an improvement or structure, subject to vibration or hydrostatic pressure, or where the ground slopes away from the edge steeper than 3H:1V; a professional engineer where support structures are used",
+        basis: "OHSR s.20.78(1), (2)",
       },
       {
         order: 3,
-        document: "Daily FLHA and excavation inspection record",
-        purpose: "Conditions re-assessed each shift and after weather or vibration changes",
-        basis: "OHSR Part 20; employer hazard assessment duties",
-        product: "flha",
+        document: "Cave-in protection plan: sloping, benching or support for any excavation over 1.2 m",
+        purpose: "Protection method chosen from the options in s.20.81(1) before a worker enters, or comes closer to the side than the excavation is deep",
+        basis: "OHSR s.20.81(1); s.20.85 (Table 20-1) where minimum shoring is used",
+        product: "excavationPack",
+      },
+      {
+        order: 4,
+        document: "Job hazard analysis (JSA) and crew briefing",
+        purpose: "Hazards and controls for each step of the dig, reviewed with the crew",
+        basis: "Workers Compensation Act s.21; OHSR ss.3.3, 20.78 to 20.95",
+        product: "excavationPack",
+      },
+      {
+        order: 5,
+        document: "Excavation inspection record",
+        purpose: "Regular inspections of workplaces, expressly including excavations, at intervals that prevent unsafe conditions developing; unsafe conditions remedied without delay",
+        basis: "OHSR ss.3.5, 3.7, 3.9",
+        product: "excavationPack",
       },
     ],
     note:
@@ -454,6 +476,80 @@ export const requiredDocumentation = {
         product: "incident",
       },
     ],
+  },
+  fall_protection: {
+    jobType: "Work at heights / fall protection",
+    documents: [
+      {
+        order: 1,
+        document: "Fall hazard assessment and choice of fall protection",
+        purpose: "A fall protection system is required where a worker could fall 3 m or more, or fall a shorter distance onto a hazard; systems chosen in the order guardrails, other restraint, fall arrest or rope access, then work procedures",
+        basis: "OHSR s.11.2(1) to (5)",
+        product: "fallPack",
+      },
+      {
+        order: 2,
+        document: "Written fall protection plan (where required)",
+        purpose: "Required where work is done at 7.5 m or more without permanent guardrails, or where work procedures alone are relied on; must be at the workplace before work with a risk of falling begins",
+        basis: "OHSR s.11.3(1), (2)",
+        product: "fallPack",
+      },
+      {
+        order: 3,
+        document: "Rescue procedures",
+        purpose: "Rescue risk assessment; written rescue procedures and an assigned coordinator if the assessment shows a need for rescue",
+        basis: "OHSR s.4.13(1), (2)",
+        product: "fallPack",
+      },
+      {
+        order: 4,
+        document: "Worker instruction record",
+        purpose: "Each worker instructed in the fall protection system for the area and the procedures to follow before entering an area with a risk of falling",
+        basis: "OHSR s.11.2(6)",
+        product: "fallPack",
+      },
+      {
+        order: 5,
+        document: "Equipment inspection record",
+        purpose: "Fall protection equipment inspected by a qualified person before use on each workshift; equipment that arrested a fall removed from service until inspected and recertified",
+        basis: "OHSR ss.11.9, 11.10(1)",
+        product: "fallPack",
+      },
+    ],
+    note: "Sections read from the WorkSafeBC OHS Regulation text in December 2026. Check the current text before relying on them.",
+  },
+  silica: {
+    jobType: "Silica dust (cutting, grinding, drilling or demolishing concrete, masonry or stone)",
+    documents: [
+      {
+        order: 1,
+        document: "Written risk assessment by a qualified person",
+        purpose: "Completed before silica process work starts, covering the hazards and exposure limit, SDS information, scope of the work, and the effectiveness of controls",
+        basis: "OHSR s.6.112, including s.6.112(3)",
+        product: "silicaPack",
+      },
+      {
+        order: 2,
+        document: "Exposure control plan",
+        purpose: "Required where the risk assessment shows workers are or may be exposed; reviewed at least annually. WorkSafeBC publishes free silica exposure control plan templates",
+        basis: "OHSR ss.6.112.1, 5.54",
+      },
+      {
+        order: 3,
+        document: "Job hazard analysis (JSA) and daily dust control checks",
+        purpose: "Controls in the required order for each task step, including clean-up without dry sweeping or compressed air",
+        basis: "Workers Compensation Act s.21; OHSR ss.6.112.2, 6.112.6",
+        product: "silicaPack",
+      },
+      {
+        order: 4,
+        document: "Respirator fit test and training records",
+        purpose: "Fit tests before first use and at least annually; silica hazard training; employer keeps fit test results and worker instruction records",
+        basis: "OHSR ss.8.40, 8.44, 6.112.7",
+        product: "silicaPack",
+      },
+    ],
+    note: "Sections read from the WorkSafeBC OHS Regulation text in December 2026. Check the current text before relying on them.",
   },
   emergency_planning: {
     jobType: "Emergency preparedness",

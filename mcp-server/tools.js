@@ -279,7 +279,7 @@ server.registerTool(
     description:
       "Find out which safety documents WorkSafeBC requires for a job in British Columbia, and in " +
       "what order to complete them: confined space entry, hot work (welding/cutting), excavation " +
-      "and trenching, lockout/tagout, general daily field work, incident investigation, or " +
+      "and trenching, work at heights (fall protection), silica dust, lockout/tagout, general daily field work, incident investigation, or " +
       "emergency planning. Returns each required document, its purpose, and the BC regulation it " +
       "comes from (OHSR / Workers Compensation Act).",
     inputSchema: {
@@ -288,6 +288,8 @@ server.registerTool(
           "confined_space_entry",
           "hot_work",
           "excavation",
+          "fall_protection",
+          "silica",
           "lockout_tagout",
           "daily_work",
           "incident",

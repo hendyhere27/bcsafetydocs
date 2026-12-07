@@ -53,3 +53,7 @@ button:disabled{opacity:.6;cursor:default}
 
 /* Honeypot field on free-download forms: hidden from people, left empty; bots that fill it get a fake success */
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* nav fits six menus between the mobile breakpoint and wide desktop */
+@media (min-width:861px) and (max-width:1199px){.nav-logo{margin-right:14px}.nav-links>li>a,.nav-links>li>button{padding:0 9px}}
+@media (min-width:861px) and (max-width:1059px){.nav-links>li:has(>a[href^="mailto:"]){display:none}.nav-cta{padding:8px 12px}}
+@media (min-width:861px) and (max-width:959px){.nav-links,.nav-cta{display:none}.nav-toggle{display:block}nav.open .nav-links{display:flex;flex-direction:column;position:fixed;top:56px;left:0;right:0;background:#111;padding:12px 0 20px;gap:0;align-items:stretch;z-index:199}nav.open .nav-links>li>a,nav.open .nav-links>li>button{height:auto;padding:12px 20px;color:var(--white)}nav.open .nav-links>li:has(>a[href^="mailto:"]){display:block}nav.open .dropdown{position:static;border-top:none;box-shadow:none;background:#0A0A0A}nav.open .nav-cta{display:block;margin:8px 20px 0}}

@@ -13,14 +13,14 @@
 <script src="/track.js" defer></script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>BC COR Documents: COR Small-Employer Kit, 18 Editable Documents | BC Safety Docs</title>
-  <meta name="description" content="The written safety program a BC Certificate of Recognition (COR) audit asks for: 18 editable Word documents cited to the WorkSafeBC OHS Regulation, for employers with fewer than 20 workers. $279 CAD, instant download."/>
-  <meta name="keywords" content="BC COR documents, COR small employer kit, certificate of recognition BC, WorkSafeBC COR templates, COR audit documents, SECOR BC, BC safety program templates"/>
+  <title>BC Safety Forms: Job Packs, COR Small-Employer Kit &amp; Free Templates | BC Safety Docs</title>
+  <meta name="description" content="Editable Word safety forms cited to the WorkSafeBC OHS Regulation: C$39 job packs for excavation, fall protection and silica dust work, the $279 COR Small-Employer Kit, and free field templates for BC employers."/>
+  <meta name="keywords" content="BC COR documents, COR small employer kit, certificate of recognition BC, WorkSafeBC COR templates, COR audit documents, SECOR BC, BC safety program templates, excavation JSA BC, fall protection forms BC, silica exposure forms BC, WorkSafeBC job safety forms"/>
   <link rel="canonical" href="https://bcsafetydocs.com/"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="BC Safety Docs"/>
-  <meta property="og:title" content="BC COR Documents: COR Small-Employer Kit, 18 Editable Documents"/>
-  <meta property="og:description" content="The written safety program a BC Certificate of Recognition (COR) audit asks for: 18 editable Word documents cited to the WorkSafeBC OHS Regulation, for employers with fewer than 20 workers. $279 CAD, instant download."/>
+  <meta property="og:title" content="BC Safety Forms: Job Packs, COR Small-Employer Kit &amp; Free Templates"/>
+  <meta property="og:description" content="Editable Word safety forms cited to the WorkSafeBC OHS Regulation: C$39 job packs for excavation, fall protection and silica dust work, the $279 COR Small-Employer Kit, and free field templates for BC employers."/>
   <meta property="og:url" content="https://bcsafetydocs.com/"/>
   <meta property="og:image" content="https://bcsafetydocs.com/images/og-image.jpg"/>
   <meta property="og:image:width" content="1200"/>
@@ -41,7 +41,7 @@
   {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Organization", "name": "BC Safety Docs", "url": "https://bcsafetydocs.com", "email": "info@bcsafetydocs.com" },
+      {"@type": "Organization", "name": "BC Safety Docs", "url": "https://bcsafetydocs.com", "email": "info@bcsafetydocs.com", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "BC Safety Docs products", "itemListElement": [{"@type": "OfferCatalog", "name": "Job Packs (C$39 each)", "url": "https://bcsafetydocs.com/job-packs", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Product", "name": "BC Excavation Job Pack", "url": "https://bcsafetydocs.com/excavation-job-pack", "description": "Five editable Word forms for excavation and trench work under OHS Regulation Part 20.", "brand": {"@type": "Brand", "name": "BC Safety Docs"}, "offers": {"@type": "Offer", "price": "39.00", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "url": "https://bcsafetydocs.com/excavation-job-pack"}}}, {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "BC Fall Protection Job Pack", "url": "https://bcsafetydocs.com/fall-protection-job-pack", "description": "Six editable Word forms for work at heights under OHS Regulation Part 11.", "brand": {"@type": "Brand", "name": "BC Safety Docs"}, "offers": {"@type": "Offer", "price": "39.00", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "url": "https://bcsafetydocs.com/fall-protection-job-pack"}}}, {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "BC Silica Dust Job Pack", "url": "https://bcsafetydocs.com/silica-dust-job-pack", "description": "Seven editable Word forms for silica dust work under OHS Regulation Parts 6 and 8.", "brand": {"@type": "Brand", "name": "BC Safety Docs"}, "offers": {"@type": "Offer", "price": "39.00", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "url": "https://bcsafetydocs.com/silica-dust-job-pack"}}}]}, {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "COR Small-Employer Kit", "url": "https://bcsafetydocs.com/cor-kit", "description": "18 editable Word documents for a BC COR written safety program, for employers with fewer than 20 workers.", "brand": {"@type": "Brand", "name": "BC Safety Docs"}, "offers": {"@type": "Offer", "price": "279.00", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "url": "https://bcsafetydocs.com/cor-kit"}}}]}},
       { "@type": "WebSite", "name": "BC Safety Docs", "url": "https://bcsafetydocs.com" }
     ]
   }
@@ -231,6 +231,21 @@ footer a:hover { color:var(--yellow); }
 @media(max-width:1000px){.pv-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.hero-right{background:var(--yellow)!important;padding:36px 5%}.steps{grid-template-columns:1fr}.tool-grid,.fit-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.pv-grid{grid-template-columns:1fr}}
+.packs-home{background:var(--white)}
+.pack-rows{list-style:none;margin:30px 0 0;padding:0;max-width:1080px;border-top:1px solid var(--border)}
+.pack-row{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:28px;align-items:center;padding:22px 0;border-bottom:1px solid var(--border)}
+.pack-row img{width:100%;height:auto;display:block;border-radius:3px;background:#111}
+.pack-row h3{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.5rem;line-height:1.1;margin-bottom:4px}
+.pack-row h3 a{color:var(--black);text-decoration:none}
+.pack-row h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.pack-row .pr-meta{font-size:0.82rem;color:var(--grey);margin-bottom:6px}
+.pack-row .pr-desc{font-size:0.92rem;color:var(--grey);line-height:1.6;max-width:560px}
+.pack-row .pr-buy{text-align:right;white-space:nowrap}
+.pack-row .pr-price{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.7rem;color:var(--black);line-height:1}
+.pack-row .pr-buy a{display:inline-block;margin-top:8px;color:var(--blue);font-weight:600;font-size:0.92rem}
+.packs-more{margin-top:22px;font-size:0.95rem}
+.packs-more a{color:var(--blue);font-weight:600}
+@media(max-width:760px){.pack-row{grid-template-columns:1fr;gap:12px}.pack-row .pr-buy{text-align:left}.pack-row .pr-price{display:inline;margin-right:14px}}
 </style>
   <link rel="stylesheet" href="/polish.css"/>
 </head>
@@ -276,6 +291,15 @@ footer a:hover { color:var(--yellow); }
         <a href="/first-aid-requirements-calculator">First Aid Requirements Calculator <span style="display:inline-block;background:#1E8449;color:#fff;font-size:0.7rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;padding:2px 7px;border-radius:3px;margin-left:6px;vertical-align:1px;">Free</span></a>
       </div>
     </li>
+    <li>
+      <button aria-haspopup="true">Job Packs</button>
+      <div class="dropdown">
+        <a href="/job-packs" class="highlight">All job packs &mdash; C$39 each</a>
+        <a href="/excavation-job-pack">Excavation &amp; Trenching</a>
+        <a href="/fall-protection-job-pack">Fall Protection</a>
+        <a href="/silica-dust-job-pack">Silica Dust</a>
+      </div>
+    </li>
     <li><a href="/blog/">Blog</a></li>
     <li><a href="/about">About</a></li>
     <li><a href="mailto:info@bcsafetydocs.com">Contact</a></li>
@@ -295,12 +319,12 @@ footer a:hover { color:var(--yellow); }
 <div class="page-top">
   <section class="hero" aria-label="Hero">
     <div class="hero-left">
-      <h1 class="hero-headline">The records<br>your <em>COR audit</em><br>looks for.</h1>
-      <p class="hero-sub">The inspection, safety meeting, training and maintenance logs auditors want to see, plus the written program behind them: 18 editable Word documents cited to the WorkSafeBC OHS Regulation. BCCSA recommends 12 months of supporting evidence, so the logs are the part to start early. For BC employers with fewer than 20 workers.</p>
-      <div class="hero-price"><span class="hp-amt">$279</span><span class="hp-cur">CAD</span><span class="hp-note">one-time &middot; instant download &middot; no subscription</span></div>
+      <h1 class="hero-headline">BC safety forms,<br><em>cited to the</em><br>regulation.</h1>
+      <p class="hero-sub">Editable Word forms for the job in front of you, with the WorkSafeBC OHS Regulation sections printed on them. Job packs for excavation, fall protection and silica dust work at C$39 each, a complete COR program for small employers at $279, and free field templates for every day.</p>
+      <div class="hero-price"><span class="hp-amt">C$39</span><span class="hp-note">per job pack &middot; emailed download &middot; 14-day refund</span></div>
       <div class="hero-cta-group">
-        <a href="/cor-kit" class="btn-primary">See the COR Kit</a>
-        <a href="/cor-rebate-calculator" class="btn-ghost">What could a COR be worth to you? &rarr;</a>
+        <a href="#job-packs" class="btn-primary">Choose a job pack</a>
+        <a href="/cor-kit" class="btn-ghost">Working toward COR? See the kit &rarr;</a>
       </div>
     </div>
     <div class="hero-right">
@@ -309,15 +333,26 @@ footer a:hover { color:var(--yellow); }
   </section>
 
   <div class="trust-bar">
-    <div class="trust-item"><div class="trust-icon">&#10003;</div> 18 editable Word documents</div>
-    <div class="trust-item"><div class="trust-icon">&#10003;</div> Mapped to the 13 national COR elements</div>
+    <div class="trust-item"><div class="trust-icon">&#10003;</div> Editable Word files</div>
     <div class="trust-item"><div class="trust-icon">&#10003;</div> Cited to the OHS Regulation and the Act</div>
-    <div class="trust-item"><div class="trust-icon">&#10003;</div> Instant download, no subscription</div>
+    <div class="trust-item"><div class="trust-icon">&#10003;</div> Emailed download, no subscription</div>
+    <div class="trust-item"><div class="trust-icon">&#10003;</div> 14-day refund</div>
   </div>
 
-  <section id="previews" aria-labelledby="previews-title">
-    <h2 class="section-title" id="previews-title">See the documents before you buy.</h2>
-    <p class="section-body" style="max-width:700px">The first page of four of the 18 documents, as they ship. Each is a plain Word file with a program statement in everyday language, the regulation sections it is built on, and the forms you fill in. Click any page to enlarge it.</p>
+  <section class="packs-home" id="job-packs" aria-labelledby="packs-title">
+    <h2 class="section-title" id="packs-title">Job packs: the forms for one kind of job.</h2>
+    <p class="section-body" style="max-width:700px">Each pack covers one high-risk job from start to finish: plan it, run the JSA, check it every shift, brief the crew. Built from the part of the OHS Regulation that governs the work. C$39 each, one-time, 14-day refund.</p>
+    <ul class="pack-rows">
+      <li class="pack-row"><a href="/excavation-job-pack" tabindex="-1" aria-hidden="true"><img src="/images/pack-excavation.webp" width="1200" height="630" loading="lazy" decoding="async" alt=""></a><div><h3><a href="/excavation-job-pack">Excavation Job Pack</a></h3><p class="pr-meta">5 forms &middot; OHS Regulation Part 20</p><p class="pr-desc">Pre-job planning checklist, excavation JSA, daily inspection record, toolbox talk and a quick reference card for trenches and digs a worker may enter.</p></div><div class="pr-buy"><span class="pr-price">C$39</span><a href="/excavation-job-pack">See the forms &rarr;</a></div></li>
+      <li class="pack-row"><a href="/fall-protection-job-pack" tabindex="-1" aria-hidden="true"><img src="/images/pack-fall-protection.webp" width="1200" height="630" loading="lazy" decoding="async" alt=""></a><div><h3><a href="/fall-protection-job-pack">Fall Protection Job Pack</a></h3><p class="pr-meta">6 forms &middot; OHS Regulation Part 11</p><p class="pr-desc">Planning checklist, work at heights JSA, daily inspection record, fall rescue plan, toolbox talk and a quick reference card for roofing, framing and scaffold work.</p></div><div class="pr-buy"><span class="pr-price">C$39</span><a href="/fall-protection-job-pack">See the forms &rarr;</a></div></li>
+      <li class="pack-row"><a href="/silica-dust-job-pack" tabindex="-1" aria-hidden="true"><img src="/images/pack-silica-dust.webp" width="1200" height="630" loading="lazy" decoding="async" alt=""></a><div><h3><a href="/silica-dust-job-pack">Silica Dust Job Pack</a></h3><p class="pr-meta">7 forms &middot; OHS Regulation Parts 6 and 8</p><p class="pr-desc">Planning checklist, risk assessment worksheet, JSA, daily dust control checklist, fit test and training record, toolbox talk and a quick reference card for cutting and grinding concrete.</p></div><div class="pr-buy"><span class="pr-price">C$39</span><a href="/silica-dust-job-pack">See the forms &rarr;</a></div></li>
+    </ul>
+    <p class="packs-more"><a href="/job-packs">Compare the job packs &rarr;</a></p>
+  </section>
+
+  <section id="previews" style="background:var(--light);" aria-labelledby="previews-title">
+    <h2 class="section-title" id="previews-title">The COR Kit: the records your audit looks for.</h2>
+    <p class="section-body" style="max-width:700px">For BC employers with fewer than 20 workers working toward a Certificate of Recognition: the inspection, safety meeting, training and maintenance logs auditors want to see, plus the written program behind them. 18 editable Word documents, $279 CAD. BCCSA recommends 12 months of supporting evidence, so the logs are the part to start early. Below is the first page of four of the 18 documents, as they ship. Each is a plain Word file with a program statement in everyday language, the regulation sections it is built on, and the forms you fill in. Click any page to enlarge it.</p>
       <div class="pv-grid">
       <figure class="pv-card"><a href="/images/preview-hazard-assessment-register.webp" target="_blank" rel="noopener"><img src="/images/preview-hazard-assessment-register.webp" width="900" height="1114" loading="lazy" decoding="async" alt="First page of the Formal Hazard Assessment Register: company details, program statement, risk rating guide and hazard categories"/></a><figcaption><strong>Formal Hazard Assessment Register</strong>Advance task-by-task hazard assessment with a risk grid and controls. OHSR ss.3.3, 3.5, 3.9&ndash;3.10.</figcaption></figure>
       <figure class="pv-card"><a href="/images/preview-inspection-checklist.webp" target="_blank" rel="noopener"><img src="/images/preview-inspection-checklist.webp" width="900" height="1115" loading="lazy" decoding="async" alt="First page of the Workplace Inspection Program and Checklist: company details, program statement and housekeeping, fire and tools checklists"/></a><figcaption><strong>Workplace Inspection Program &amp; Checklist</strong>Inspection program plus a ready checklist with corrective-action notes. OHSR ss.3.5, 3.7&ndash;3.8.</figcaption></figure>
@@ -425,7 +460,7 @@ footer a:hover { color:var(--yellow); }
   </div>
   <div>
     <p style="color:#A8A8A8;font-size:0.78rem;font-weight:600;margin-bottom:8px;">COR KIT &amp; TOOLS</p>
-    <p><a href="/cor-kit">COR Small-Employer Kit</a><br><a href="/cor-rebate-calculator">COR Incentive Calculator</a><br><a href="/cor-gap-check">COR Gap Check</a><br><a href="/first-aid-requirements-calculator">First Aid Requirements Calculator</a><br><a href="/worksafebc-penalty-calculator">WorkSafeBC Penalty Estimator</a></p>
+    <p><a href="/cor-kit">COR Small-Employer Kit</a><br><a href="/job-packs">Job Packs</a><br><a href="/excavation-job-pack">Excavation Job Pack</a><br><a href="/fall-protection-job-pack">Fall Protection Job Pack</a><br><a href="/silica-dust-job-pack">Silica Dust Job Pack</a><br><a href="/cor-rebate-calculator">COR Incentive Calculator</a><br><a href="/cor-gap-check">COR Gap Check</a><br><a href="/first-aid-requirements-calculator">First Aid Requirements Calculator</a><br><a href="/worksafebc-penalty-calculator">WorkSafeBC Penalty Estimator</a></p>
     <p style="margin-top:16px;"><a href="/terms">Terms &amp; Privacy</a></p>
   </div>
   <p style="width:100%;color:#8F8F8F;font-size:0.75rem;border-top:1px solid #333;padding-top:16px;margin-top:8px;">
