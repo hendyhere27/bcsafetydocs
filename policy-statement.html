@@ -169,7 +169,7 @@ footer a:hover { color:var(--yellow); }
     <p>The first document a COR auditor asks for: a signed statement of your company's health and safety commitment and who is responsible for what. Complete starter policy language you adapt and sign &mdash; not a blank form.</p>
 
     <div class="free-form-card">
-      <form id="freeForm">
+      <form id="freeForm"><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="free-form-row">
           <input type="email" id="freeEmail" class="free-email-input" placeholder="you@company.com" required/>
           <button type="submit" id="freeSubmitBtn" class="free-submit-btn">Send Me the Free Policy Statement</button>
@@ -221,7 +221,7 @@ footer a:hover { color:var(--yellow); }
       var resp = await fetch('/api/free-download', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, product: 'policy-statement', marketingOptIn: !!document.querySelector('#freeForm .free-optin:checked') })
+        body: JSON.stringify({ email: email, website: (document.querySelector('#freeForm [name=website]') || {}).value || '', product: 'policy-statement', marketingOptIn: !!document.querySelector('#freeForm .free-optin:checked') })
       });
       var data = await resp.json();
       if (data.ok) {

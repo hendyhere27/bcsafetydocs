@@ -169,7 +169,7 @@ footer a:hover { color:var(--yellow); }
     <p>BC worksites need a written plan for fire, medical emergencies, evacuation, and rescue &mdash; with annual drills and clear contact information. A ready-to-use template covering risk assessment, evacuation routes, rescue provisions, and notification requirements for small to mid-size BC contractors.</p>
 
     <div class="free-form-card">
-      <form id="freeForm">
+      <form id="freeForm"><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="free-form-row">
           <input type="email" id="freeEmail" class="free-email-input" placeholder="you@company.com" required/>
           <button type="submit" id="freeSubmitBtn" class="free-submit-btn">Send Me the Free Plan</button>
@@ -222,7 +222,7 @@ footer a:hover { color:var(--yellow); }
       var resp = await fetch('/api/free-download', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, product: 'emergency-response', marketingOptIn: !!document.querySelector('#freeForm .free-optin:checked') })
+        body: JSON.stringify({ email: email, website: (document.querySelector('#freeForm [name=website]') || {}).value || '', product: 'emergency-response', marketingOptIn: !!document.querySelector('#freeForm .free-optin:checked') })
       });
       var data = await resp.json();
       if (data.ok) {

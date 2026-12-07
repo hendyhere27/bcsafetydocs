@@ -50,3 +50,6 @@ button:disabled{opacity:.6;cursor:default}
 .pack-box strong{color:#fff}
 .pack-box a{color:#F5C400;font-weight:600;white-space:nowrap}
 .free-msg a{color:inherit;text-decoration:underline}
+
+/* Honeypot field on free-download forms: hidden from people, left empty; bots that fill it get a fake success */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

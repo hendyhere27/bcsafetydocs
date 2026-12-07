@@ -229,7 +229,7 @@ footer a:hover { color:var(--yellow); }
       <p class="hero-sub">One document covers both your Job Safety Analysis and Field Level Hazard Assessment. Hierarchy of controls built in. Toolbox talk and crew briefing sign-off included. BC OHS Regulation Part 3 referenced throughout.</p>
       <div class="hero-cta-group" style="max-width:440px;">
         <div class="dl-card">
-          <form class="dl-form" data-product="jsa" data-label="Send Me the Free JSA">
+          <form class="dl-form" data-product="jsa" data-label="Send Me the Free JSA"><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
             <div class="free-form-row">
               <input type="email" class="free-email-input" placeholder="you@company.com" aria-label="Email address" required/>
               <button type="submit" class="free-submit-btn">Send Me the Free JSA</button>
@@ -339,7 +339,7 @@ footer a:hover { color:var(--yellow); }
     <h2 class="section-title" id="cta-title">Have it ready before the next job.</h2>
     <p class="section-body">Enter your email and we'll send the Word document. Add your company name and logo, print it, use it on site. No subscription, no login.</p>
     <div class="dl-card">
-          <form class="dl-form" data-product="jsa" data-label="Send Me the Free JSA">
+          <form class="dl-form" data-product="jsa" data-label="Send Me the Free JSA"><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
             <div class="free-form-row">
               <input type="email" class="free-email-input" placeholder="you@company.com" aria-label="Email address" required/>
               <button type="submit" class="free-submit-btn">Send Me the Free JSA</button>
@@ -390,7 +390,7 @@ document.querySelectorAll('form.dl-form').forEach(function (form) {
     var sent = false;
     btn.disabled = true; btn.textContent = 'Sending...'; msg.style.color = '#777'; msg.textContent = '';
     try {
-      var resp = await fetch('/api/free-download', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: input.value.trim(), product: form.dataset.product, marketingOptIn: !!(form.querySelector('.free-optin') && form.querySelector('.free-optin').checked) }) });
+      var resp = await fetch('/api/free-download', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: input.value.trim(), website: (form.querySelector('[name=website]') || {}).value || '', product: form.dataset.product, marketingOptIn: !!(form.querySelector('.free-optin') && form.querySelector('.free-optin').checked) }) });
       var data = await resp.json();
       if (data.ok) { msg.style.color = '#1E8449'; sent = true; btn.textContent = 'Sent \u2713'; msg.textContent = 'Sent to ' + input.value.trim() + '. Check your inbox (and junk folder) in the next minute.'; msg.insertAdjacentHTML('beforeend', '<br>Need job-specific forms? See the <a href="/excavation-job-pack">Excavation</a> and <a href="/fall-protection-job-pack">Fall Protection</a> job packs (C$39).'); if (window.bcsdLead) bcsdLead(form.dataset.product); form.addEventListener('input', function () { btn.disabled = false; btn.textContent = label; msg.textContent = ''; }, { once: true }); }
       else { msg.style.color = '#C0392B'; msg.textContent = data.error || 'Something went wrong. Please try again.'; }

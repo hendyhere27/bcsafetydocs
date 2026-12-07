@@ -169,7 +169,7 @@ footer a:hover { color:var(--yellow); }
     <p>A clean, fast-fill daily Field Level Hazard Assessment designed to be completed at the tailgate before every shift &mdash; the highest-volume safety document on any BC worksite. For a full step-by-step task breakdown, see our <a href="/jsa" style="color:#F5C400;">JSA template</a>.</p>
 
     <div class="free-form-card">
-      <form id="freeForm">
+      <form id="freeForm"><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="free-form-row">
           <input type="email" id="freeEmail" class="free-email-input" placeholder="you@company.com" required/>
           <button type="submit" id="freeSubmitBtn" class="free-submit-btn">Send Me the Free Form</button>
@@ -223,7 +223,7 @@ footer a:hover { color:var(--yellow); }
       var resp = await fetch('/api/free-download', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, product: 'flha', marketingOptIn: !!document.querySelector('#freeForm .free-optin:checked') })
+        body: JSON.stringify({ email: email, website: (document.querySelector('#freeForm [name=website]') || {}).value || '', product: 'flha', marketingOptIn: !!document.querySelector('#freeForm .free-optin:checked') })
       });
       var data = await resp.json();
       if (data.ok) {

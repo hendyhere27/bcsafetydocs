@@ -169,7 +169,7 @@ footer a:hover { color:var(--yellow); }
     <p>Required for cutting, welding, grinding, and any open flame work near flammable materials. Covers pre-work fire and explosion hazard assessment, equipment and PPE checks, fire watch, and authorization sign-off &mdash; referenced to WorkSafeBC OHS Regulation Part 12.</p>
 
     <div class="free-form-card">
-      <form id="freeForm">
+      <form id="freeForm"><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="free-form-row">
           <input type="email" id="freeEmail" class="free-email-input" placeholder="you@company.com" required/>
           <button type="submit" id="freeSubmitBtn" class="free-submit-btn">Send Me the Free Permit</button>
@@ -221,7 +221,7 @@ footer a:hover { color:var(--yellow); }
       var resp = await fetch('/api/free-download', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, product: 'hot-work-permit', marketingOptIn: !!document.querySelector('#freeForm .free-optin:checked') })
+        body: JSON.stringify({ email: email, website: (document.querySelector('#freeForm [name=website]') || {}).value || '', product: 'hot-work-permit', marketingOptIn: !!document.querySelector('#freeForm .free-optin:checked') })
       });
       var data = await resp.json();
       if (data.ok) {

@@ -172,7 +172,32 @@ async function handleFreeDownload(request, env) {
     return json({ ok: false, error: "Unknown product." }, 400);
   }
 
+  // Honeypot: the hidden "website" field is empty for people; bots that fill it get a fake success.
+  if (typeof body.website === "string" && body.website.trim() !== "") {
+    return json({ ok: true }, 200);
+  }
+
   const lower = email.toLowerCase();
+
+  // Abuse protection: this endpoint emails whatever address it is given, so cap it at
+  // 10 emails per address and 20 per network address per 24 hours (a real visitor
+  // collecting every free template stays well under both).
+  const ipHash = await sha256Hex(request.headers.get("CF-Connecting-IP") || "unknown");
+  try {
+    const perEmail = await env.DB
+      .prepare("SELECT COUNT(*) AS n FROM signups WHERE email = ? AND created_at > datetime('now','-1 day')")
+      .bind(lower)
+      .first();
+    const perIp = await env.DB
+      .prepare("SELECT COUNT(*) AS n FROM signups WHERE ip_hash = ? AND created_at > datetime('now','-1 day')")
+      .bind(ipHash)
+      .first();
+    if ((perEmail && perEmail.n >= 10) || (perIp && perIp.n >= 20)) {
+      return json({ ok: false, error: "That's the daily limit for downloads. Please try again tomorrow, or email info@bcsafetydocs.com." }, 429);
+    }
+  } catch (e) {
+    console.error("Rate-limit check failed (continuing):", e);
+  }
 
   // Duplicate guard: the same person asking for the same document again within 10 minutes
   // (double-tap, impatient refresh) gets a success reply but no second email. The first-aid pack
@@ -285,10 +310,10 @@ Three short emails on getting audit-ready follow over the next 10 days; each one
   try {
     const ins = await env.DB
       .prepare(
-        "INSERT INTO signups (email, product, marketing_opt_in) SELECT ?1, ?2, ?3 WHERE NOT EXISTS (" +
+        "INSERT INTO signups (email, product, marketing_opt_in, ip_hash) SELECT ?1, ?2, ?3, ?4 WHERE NOT EXISTS (" +
         "SELECT 1 FROM signups WHERE email = ?1 AND product = ?2 AND marketing_opt_in >= ?3 AND created_at > datetime('now','-10 minutes'))"
       )
-      .bind(lower, product, optIn)
+      .bind(lower, product, optIn, ipHash)
       .run();
     isRepeat = !isFaRerun && ins.meta && ins.meta.changes === 0;
   } catch (e) {

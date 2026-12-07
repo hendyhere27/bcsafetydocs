@@ -8,10 +8,14 @@ CREATE TABLE IF NOT EXISTS signups (
   product    TEXT    NOT NULL,              -- PRODUCTS key, e.g. "loto"
   created_at TEXT    NOT NULL DEFAULT (datetime('now')),  -- UTC
   synced     INTEGER NOT NULL DEFAULT 0,    -- 1 once filed into Resend General
-  marketing_opt_in INTEGER NOT NULL DEFAULT 0  -- 1 only if the optional follow-up box was ticked (added 2026-10-09; existing DBs: ALTER TABLE ... ADD COLUMN)
+  marketing_opt_in INTEGER NOT NULL DEFAULT 0,  -- 1 only if the optional follow-up box was ticked (added 2026-10-09; existing DBs: ALTER TABLE ... ADD COLUMN)
+  ip_hash    TEXT                            -- SHA-256 of CF-Connecting-IP (added 2026-12-07, see below)
 );
 CREATE INDEX IF NOT EXISTS idx_signups_email  ON signups (email);
 CREATE INDEX IF NOT EXISTS idx_signups_synced ON signups (synced);
+-- Added 2026-12-07 for the per-network-address daily limit on /api/free-download (existing DBs: ALTER TABLE signups ADD COLUMN ip_hash TEXT).
+-- ip_hash = SHA-256 of CF-Connecting-IP; NULL for rows written by other endpoints.
+CREATE INDEX IF NOT EXISTS idx_signups_ip ON signups (ip_hash, created_at);
 
 -- FireSmart self-check results (blog/bc-firesmart-assessment-tool.html).
 -- Only the first three characters of the postal code (fsa) are stored.

@@ -362,7 +362,7 @@ footer a:hover { color:var(--yellow); }
           <div class="gate" id="gate">
             <h3>The minimum is only half of it. Get the paperwork.</h3>
             <p>The Regulation also requires written first aid procedures posted at the workplace (s.3.17), a drill at least once a year (s.3.17(4)) and a record of every injury treated, kept for 3 years (s.3.19). The free <strong>First Aid Program Pack</strong> is all three in one editable Word document, and the email includes your results above.</p>
-            <form id="send-form" novalidate>
+            <form id="send-form" novalidate><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
               <div class="row field">
                 <input type="email" id="email" placeholder="you@company.com" aria-label="Email address" autocomplete="email" required>
                 <button type="submit" id="send-btn">Email me the pack</button>
@@ -453,7 +453,7 @@ $('send-form').addEventListener('submit', async (e) => {
   try {
     const resp = await fetch('/api/free-download', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: $('email').value.trim(), product: 'first-aid-pack', marketingOptIn: $('optin').checked, firstAid: current.inputs }),
+      body: JSON.stringify({ email: $('email').value.trim(), website: (document.querySelector('#send-form [name=website]') || {}).value || '', product: 'first-aid-pack', marketingOptIn: $('optin').checked, firstAid: current.inputs }),
     });
     const data = await resp.json().catch(() => ({}));
     if (resp.ok && data.ok) {
