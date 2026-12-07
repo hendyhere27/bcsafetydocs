@@ -238,7 +238,7 @@ footer a:hover { color:var(--yellow); }
             <p class="free-msg" role="status"></p><p class="free-consent">We'll email the download link right away. See our <a href="/terms">Privacy Policy</a>.</p>
           </form>
         </div>
-        <div class="pack-box"><p><strong>Job packs for the work you&rsquo;re doing.</strong> Editable Word forms built from the OHS Regulation: planning checklist, JSA, daily inspection record, toolbox talk and a quick reference card. C$39 each, 14-day refund. <a href="/excavation-job-pack">Excavation</a> &middot; <a href="/fall-protection-job-pack">Fall protection</a></p></div>
+        <div class="pack-box"><p><strong>Job packs for the work you&rsquo;re doing.</strong> Editable Word forms built from the OHS Regulation: planning checklist, JSA, daily inspection record, toolbox talk and a quick reference card. C$39 each, 14-day refund. <a href="/excavation-job-pack">Excavation</a> &middot; <a href="/fall-protection-job-pack">Fall protection</a> &middot; <a href="/silica-dust-job-pack">Silica dust</a></p></div>
       </div>
     </div>
     <div class="hero-right" aria-hidden="true">
@@ -392,7 +392,7 @@ document.querySelectorAll('form.dl-form').forEach(function (form) {
     try {
       var resp = await fetch('/api/free-download', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: input.value.trim(), website: (form.querySelector('[name=website]') || {}).value || '', product: form.dataset.product, marketingOptIn: !!(form.querySelector('.free-optin') && form.querySelector('.free-optin').checked) }) });
       var data = await resp.json();
-      if (data.ok) { msg.style.color = '#1E8449'; sent = true; btn.textContent = 'Sent \u2713'; msg.textContent = 'Sent to ' + input.value.trim() + '. Check your inbox (and junk folder) in the next minute.'; msg.insertAdjacentHTML('beforeend', '<br>Need job-specific forms? See the <a href="/excavation-job-pack">Excavation</a> and <a href="/fall-protection-job-pack">Fall Protection</a> job packs (C$39).'); if (window.bcsdLead) bcsdLead(form.dataset.product); form.addEventListener('input', function () { btn.disabled = false; btn.textContent = label; msg.textContent = ''; }, { once: true }); }
+      if (data.ok) { msg.style.color = '#1E8449'; sent = true; btn.textContent = 'Sent \u2713'; msg.textContent = 'Sent to ' + input.value.trim() + '. Check your inbox (and junk folder) in the next minute.'; msg.insertAdjacentHTML('beforeend', '<br>Need job-specific forms? See the <a href="/excavation-job-pack">Excavation</a>, <a href="/fall-protection-job-pack">Fall Protection</a> and <a href="/silica-dust-job-pack">Silica Dust</a> job packs (C$39).'); if (window.bcsdLead) bcsdLead(form.dataset.product); form.addEventListener('input', function () { btn.disabled = false; btn.textContent = label; msg.textContent = ''; }, { once: true }); }
       else { msg.style.color = '#C0392B'; msg.textContent = data.error || 'Something went wrong. Please try again.'; }
     } catch (err) { msg.style.color = '#C0392B'; msg.textContent = 'Network error. Please try again or email info@bcsafetydocs.com.'; }
     finally { if (!sent) { btn.disabled = false; btn.textContent = label; } }
