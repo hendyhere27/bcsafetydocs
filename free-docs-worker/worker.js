@@ -151,6 +151,28 @@ export default {
   },
 };
 
+// Cloudflare Turnstile. Enforced only once the TURNSTILE_SECRET secret is set on this worker
+// (wrangler secret put TURNSTILE_SECRET); until then the honeypot and rate limits are the only guards.
+async function verifyTurnstile(env, body, request) {
+  if (!env.TURNSTILE_SECRET) return true;
+  const token = typeof body.turnstileToken === "string" ? body.turnstileToken : "";
+  if (!token || token.length > 2048) return false;
+  try {
+    const form = new FormData();
+    form.append("secret", env.TURNSTILE_SECRET);
+    form.append("response", token);
+    const ip = request.headers.get("CF-Connecting-IP");
+    if (ip) form.append("remoteip", ip);
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+    const d = await r.json();
+    return d.success === true;
+  } catch (e) {
+    // Verification service unreachable: don't lock real visitors out; honeypot and rate limits still apply.
+    console.error("Turnstile verification unavailable:", e);
+    return true;
+  }
+}
+
 async function handleFreeDownload(request, env) {
   let body;
   try {
@@ -175,6 +197,9 @@ async function handleFreeDownload(request, env) {
   // Honeypot: the hidden "website" field is empty for people; bots that fill it get a fake success.
   if (typeof body.website === "string" && body.website.trim() !== "") {
     return json({ ok: true }, 200);
+  }
+  if (!(await verifyTurnstile(env, body, request))) {
+    return json({ ok: false, error: "We couldn't confirm the security check. Please reload the page and try again (content blockers can stop it), or email info@bcsafetydocs.com." }, 400);
   }
 
   const lower = email.toLowerCase();
@@ -350,6 +375,9 @@ async function handleFiresmartReport(request, env) {
   if (typeof body.website === "string" && body.website.trim() !== "") {
     return json({ ok: true }, 200);
   }
+  if (!(await verifyTurnstile(env, body, request))) {
+    return json({ ok: false, error: "We couldn't confirm the security check. Please reload the page and try again (content blockers can stop it), or email info@bcsafetydocs.com." }, 400);
+  }
 
   const result = assess(body.answers);
   if (!result.ok) {
@@ -444,6 +472,9 @@ async function handleRebateReport(request, env) {
   // Honeypot: the hidden "website" field is empty for people; bots that fill it get a fake success.
   if (typeof body.website === "string" && body.website.trim() !== "") {
     return json({ ok: true }, 200);
+  }
+  if (!(await verifyTurnstile(env, body, request))) {
+    return json({ ok: false, error: "We couldn't confirm the security check. Please reload the page and try again (content blockers can stop it), or email info@bcsafetydocs.com." }, 400);
   }
 
   const result = calculate({ payroll: body.payroll, workers: body.workers, baseRate: body.baseRate });
@@ -546,6 +577,9 @@ async function handleGapReport(request, env) {
   // Honeypot: the hidden "website" field is empty for people; bots that fill it get a fake success.
   if (typeof body.website === "string" && body.website.trim() !== "") {
     return json({ ok: true }, 200);
+  }
+  if (!(await verifyTurnstile(env, body, request))) {
+    return json({ ok: false, error: "We couldn't confirm the security check. Please reload the page and try again (content blockers can stop it), or email info@bcsafetydocs.com." }, 400);
   }
 
   const result = assessGap({ answers: body.answers, sector: body.sector });
@@ -684,6 +718,9 @@ async function handleCallRequest(request, env) {
   }
   if (typeof body.website === "string" && body.website.trim() !== "") {
     return json({ ok: true }, 200); // honeypot: pretend success
+  }
+  if (!(await verifyTurnstile(env, body, request))) {
+    return json({ ok: false, error: "We couldn't confirm the security check. Please reload the page and try again (content blockers can stop it), or email info@bcsafetydocs.com." }, 400);
   }
 
   const clean = (v, max) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max) : "");
