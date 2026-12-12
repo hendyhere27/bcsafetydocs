@@ -346,6 +346,11 @@ async function handleFiresmartReport(request, env) {
     return json({ ok: false, error: "Please enter a valid email address." }, 400);
   }
 
+  // Honeypot: the hidden "website" field is empty for people; bots that fill it get a fake success.
+  if (typeof body.website === "string" && body.website.trim() !== "") {
+    return json({ ok: true }, 200);
+  }
+
   const result = assess(body.answers);
   if (!result.ok) {
     return json({ ok: false, error: result.error }, 400);
@@ -434,6 +439,11 @@ async function handleRebateReport(request, env) {
   const email = typeof body.email === "string" ? body.email.trim() : "";
   if (!EMAIL_RE.test(email) || email.length > 200) {
     return json({ ok: false, error: "Please enter a valid email address." }, 400);
+  }
+
+  // Honeypot: the hidden "website" field is empty for people; bots that fill it get a fake success.
+  if (typeof body.website === "string" && body.website.trim() !== "") {
+    return json({ ok: true }, 200);
   }
 
   const result = calculate({ payroll: body.payroll, workers: body.workers, baseRate: body.baseRate });
@@ -531,6 +541,11 @@ async function handleGapReport(request, env) {
   const email = typeof body.email === "string" ? body.email.trim() : "";
   if (!EMAIL_RE.test(email) || email.length > 200) {
     return json({ ok: false, error: "Please enter a valid email address." }, 400);
+  }
+
+  // Honeypot: the hidden "website" field is empty for people; bots that fill it get a fake success.
+  if (typeof body.website === "string" && body.website.trim() !== "") {
+    return json({ ok: true }, 200);
   }
 
   const result = assessGap({ answers: body.answers, sector: body.sector });

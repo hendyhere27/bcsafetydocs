@@ -473,7 +473,7 @@ function showResults() {
      ${r.strengths.length ? `<h2>Already going for you</h2><ul class="fs-strengths">${r.strengths.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
      <div class="fs-email"><h3>Get your full action plan by email</h3>
        <p>${more} more actions, grouped by zone from your house outward, plus official FireSmart BC links and how to ask your local government about an assessment and rebates.</p>
-       <form id="fs-form"><div class="row"><input type="email" id="fs-email" placeholder="you@example.com" aria-label="Email address" required autocomplete="email"><button type="submit" id="fs-send">Email my report</button></div>
+       <form id="fs-form"><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div><div class="row"><input type="email" id="fs-email" placeholder="you@example.com" aria-label="Email address" required autocomplete="email"><button type="submit" id="fs-send">Email my report</button></div>
        <div class="msg" id="fs-msg" role="status"></div>
        <label class="fs-consent"><input type="checkbox" id="fs-optin"> <span>Also send me occasional wildfire-safety and WorkSafeBC updates. Unsubscribe any time. (Optional &mdash; leave unticked and you'll get only your report.)</span></label>
        <p class="fine">We email the report right away. We keep your email, answers, score and only the first three characters of your postal code. See our <a href="/terms">Privacy Policy</a>.</p></form></div>
@@ -488,7 +488,7 @@ async function sendReport(e) {
   const btn = $('fs-send'), msg = $('fs-msg');
   btn.disabled = true; btn.textContent = 'Sending...'; msg.style.color = '#BBB'; msg.textContent = '';
   try {
-    const resp = await fetch('/api/firesmart-report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('fs-email').value.trim(), answers: lastResult.payload, marketingOptIn: $('fs-optin').checked }) });
+    const resp = await fetch('/api/firesmart-report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('fs-email').value.trim(), website: (document.querySelector('#fs-form [name=website]') || {}).value || '', answers: lastResult.payload, marketingOptIn: $('fs-optin').checked }) });
     const data = await resp.json();
     if (data.ok) {
       msg.style.color = '#5FD38D'; msg.textContent = 'Sent. Check your inbox (and spam folder) for your full report.';

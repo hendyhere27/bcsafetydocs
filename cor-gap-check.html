@@ -333,7 +333,7 @@ footer a:hover { color:var(--yellow); }
           <div class="gate" id="gate">
             <h3>Get the full report by email</h3>
             <p>For every gap: what to have ready for an audit, the exact documents that cover it, a suggested order to tackle them, and how much record history your certifying partner expects.</p>
-            <form id="send-form" novalidate>
+            <form id="send-form" novalidate><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
               <div class="row field">
                 <input type="email" id="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" required>
                 <button type="submit" id="send-btn">Email my report</button>
@@ -473,7 +473,7 @@ $('send-form').addEventListener('submit', async (e) => {
   try {
     const resp = await fetch('/api/cor-gap-report', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: $('email').value.trim(), answers: current.answers, sector: current.sector, marketingOptIn: $('optin').checked }),
+      body: JSON.stringify({ email: $('email').value.trim(), website: (document.querySelector('#send-form [name=website]') || {}).value || '', answers: current.answers, sector: current.sector, marketingOptIn: $('optin').checked }),
     });
     const data = await resp.json().catch(() => ({}));
     if (resp.ok && data.ok) {

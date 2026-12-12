@@ -324,7 +324,7 @@ footer a:hover { color:var(--yellow); }
           <div class="gate" id="gate">
             <h3>Get the full breakdown by email</h3>
             <p>Step-by-step arithmetic, a three-year schedule, when the money actually arrives, what can hold it back, and what certification costs that this estimate leaves out.</p>
-            <form id="send-form" novalidate>
+            <form id="send-form" novalidate><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
               <div class="row field">
                 <input type="email" id="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" required>
                 <button type="submit" id="send-btn">Email my breakdown</button>
@@ -417,6 +417,7 @@ $('send-form').addEventListener('submit', async (e) => {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         email: $('email').value.trim(),
+        website: (document.querySelector('#send-form [name=website]') || {}).value || '',
         payroll: current.inputs.payroll, workers: current.inputs.workers, baseRate: current.inputs.baseRate,
         marketingOptIn: $('optin').checked,
       }),
