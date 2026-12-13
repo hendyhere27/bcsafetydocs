@@ -13,13 +13,13 @@
 <script src="/track.js" defer></script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Free BC JSA Template | Field Level Hazard Assessment | WorkSafeBC Part 3 | BC Safety Docs</title>
+  <title>Free JSA Form Template BC (Job Safety Analysis) | WorkSafeBC Part 3 | BC Safety Docs</title>
   <meta name="description" content="Free BC Job Safety Analysis and Field Level Hazard Assessment template for WorkSafeBC OHS Regulation Part 3. 8-step analysis table, hierarchy of controls, crew briefing sign-off. For BC contractors."/>
   <meta name="keywords" content="BC JSA template, field level hazard assessment BC, FLHA template WorkSafeBC, job safety analysis BC, BC contractor hazard assessment, WorkSafeBC Part 3 JSA, BC FLHA form"/>
   <link rel="canonical" href="https://bcsafetydocs.com/jsa"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="BC Safety Docs"/>
-  <meta property="og:title" content="Free BC JSA Template | Field Level Hazard Assessment | WorkSafeBC Part 3"/>
+  <meta property="og:title" content="Free JSA Form Template BC (Job Safety Analysis) | WorkSafeBC Part 3"/>
   <meta property="og:description" content="Free BC Job Safety Analysis and Field Level Hazard Assessment template for WorkSafeBC OHS Regulation Part 3. 8-step analysis table, hierarchy of controls, crew briefing sign-off. For BC contractors."/>
   <meta property="og:url" content="https://bcsafetydocs.com/jsa"/>
   <meta property="og:image" content="https://bcsafetydocs.com/images/og-image.jpg"/>
@@ -244,11 +244,11 @@ footer a:hover { color:var(--yellow); }
               <input type="email" class="free-email-input" placeholder="you@company.com" aria-label="Email address" required/>
               <button type="submit" class="free-submit-btn">Send Me the Free JSA</button>
             </div>
-            <label class="free-optin-row"><input type="checkbox" class="free-optin"> <span><strong>Yes, also send me the matching daily FLHA form</strong>, a 1-page COR readiness checklist, and 3 short emails from BC Safety Docs on getting audit-ready (the last one has 10% off the COR kit). Unsubscribe any time.</span></label>
+            <label class="free-optin-row"><input type="checkbox" class="free-optin"> <span><strong>Yes, also send me the 1-page COR readiness checklist</strong>, the matching daily FLHA form, and 3 short emails from BC Safety Docs on getting audit-ready (the last one has 10% off the COR kit). Unsubscribe any time.</span></label>
             <p class="free-msg" role="status"></p><p class="free-consent">We'll email the download link right away. See our <a href="/terms">Privacy Policy</a>.</p>
           </form>
         </div>
-        <div class="pack-box"><p><strong>Job packs for the work you&rsquo;re doing.</strong> Editable Word forms built from the OHS Regulation: planning checklist, JSA, daily inspection record, toolbox talk and a quick reference card. C$39 each, 14-day refund. <a href="/excavation-job-pack">Excavation</a> &middot; <a href="/fall-protection-job-pack">Fall protection</a> &middot; <a href="/silica-dust-job-pack">Silica dust</a></p></div>
+        <div class="kit-box"><p><strong>COR audit element 2: hazard assessment.</strong> Auditors ask to see hazard assessments done in the field. The COR Small-Employer Kit has this template plus 17 more documents covering all 13 audit elements.</p><p class="kb-actions"><a class="kb-btn" href="/cor-kit">See the COR Kit &mdash; $279 CAD</a><a href="/cor-gap-check">Take the 2-minute gap check</a></p><p class="kb-sub">Doing one specific job? <a href="/job-packs">Job packs, C$39</a>: <a href="/excavation-job-pack">Excavation</a> &middot; <a href="/fall-protection-job-pack">Fall protection</a> &middot; <a href="/silica-dust-job-pack">Silica dust</a></p></div>
       </div>
     </div>
     <div class="hero-right" aria-hidden="true">
@@ -354,7 +354,7 @@ footer a:hover { color:var(--yellow); }
               <input type="email" class="free-email-input" placeholder="you@company.com" aria-label="Email address" required/>
               <button type="submit" class="free-submit-btn">Send Me the Free JSA</button>
             </div>
-            <label class="free-optin-row"><input type="checkbox" class="free-optin"> <span><strong>Yes, also send me the matching daily FLHA form</strong>, a 1-page COR readiness checklist, and 3 short emails from BC Safety Docs on getting audit-ready (the last one has 10% off the COR kit). Unsubscribe any time.</span></label>
+            <label class="free-optin-row"><input type="checkbox" class="free-optin"> <span><strong>Yes, also send me the 1-page COR readiness checklist</strong>, the matching daily FLHA form, and 3 short emails from BC Safety Docs on getting audit-ready (the last one has 10% off the COR kit). Unsubscribe any time.</span></label>
             <p class="free-msg" role="status"></p><p class="free-consent">We'll email the download link right away. See our <a href="/terms">Privacy Policy</a>.</p>
           </form>
         </div>
@@ -402,7 +402,7 @@ document.querySelectorAll('form.dl-form').forEach(function (form) {
     try {
       var resp = await fetch('/api/free-download', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: input.value.trim(), website: (form.querySelector('[name=website]') || {}).value || '', product: form.dataset.product, marketingOptIn: !!(form.querySelector('.free-optin') && form.querySelector('.free-optin').checked) }) });
       var data = await resp.json();
-      if (data.ok) { msg.style.color = '#1E8449'; sent = true; btn.textContent = 'Sent \u2713'; msg.textContent = 'Sent to ' + input.value.trim() + '. Check your inbox (and junk folder) in the next minute.'; msg.insertAdjacentHTML('beforeend', '<br>Need job-specific forms? See the <a href="/excavation-job-pack">Excavation</a>, <a href="/fall-protection-job-pack">Fall Protection</a> and <a href="/silica-dust-job-pack">Silica Dust</a> job packs (C$39).'); if (window.bcsdLead) bcsdLead(form.dataset.product); form.addEventListener('input', function () { btn.disabled = false; btn.textContent = label; msg.textContent = ''; }, { once: true }); }
+      if (data.ok) { msg.style.color = '#1E8449'; sent = true; btn.textContent = 'Sent \u2713'; msg.textContent = 'Sent to ' + input.value.trim() + '. Check your inbox (and junk folder) in the next minute.'; msg.insertAdjacentHTML('beforeend', '<br>Working toward COR? <a href="/cor-kit">See the COR Kit</a> or take the <a href="/cor-gap-check">2-minute gap check</a>. Need job-specific forms? See the <a href="/excavation-job-pack">Excavation</a>, <a href="/fall-protection-job-pack">Fall Protection</a> and <a href="/silica-dust-job-pack">Silica Dust</a> job packs (C$39).'); if (window.bcsdLead) bcsdLead(form.dataset.product); form.addEventListener('input', function () { btn.disabled = false; btn.textContent = label; msg.textContent = ''; }, { once: true }); }
       else { msg.style.color = '#C0392B'; msg.textContent = data.error || 'Something went wrong. Please try again.'; }
     } catch (err) { msg.style.color = '#C0392B'; msg.textContent = 'Network error. Please try again or email info@bcsafetydocs.com.'; }
     finally { if (!sent) { btn.disabled = false; btn.textContent = label; } }
