@@ -67,3 +67,5 @@ button:disabled{opacity:.6;cursor:default}
 .kit-box .kb-btn{background:#F5C400;color:#1A1A1A;padding:10px 16px;border-radius:3px;text-decoration:none;font-weight:700}
 .kit-box .kb-sub{margin-top:12px;font-size:0.82rem;color:#B5B5B5}
 .kit-box .kb-sub a{white-space:nowrap}
+.hero-left>*{max-width:100%}
+.hero-sub{max-width:min(420px,100%)}
