@@ -69,3 +69,4 @@ button:disabled{opacity:.6;cursor:default}
 .kit-box .kb-sub a{white-space:nowrap}
 .hero-left>*{max-width:100%}
 .hero-sub{max-width:min(420px,100%)}
+@media(min-width:901px){.hero-left{padding-right:calc(6% + 56px)}}
